@@ -6,6 +6,8 @@
 [![GitHub stars](https://img.shields.io/github/stars/clawnify/OpenTodo?style=social)](https://github.com/clawnify/OpenTodo/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+Part of the [Clawnify v1 library](https://www.clawnify.com/v1/issue-tracker?utm_source=github&utm_medium=readme&utm_campaign=OpenTodo): working internal apps you add to your workspace and adapt to your business.
+
 A Linear-inspired issue tracker for building project management tools, bug trackers, and task management SaaS apps. Zero cloud dependencies — runs locally with SQLite.
 
 The app is open source. Deploy it to Clawnify to use it from ChatGPT, Claude, or other MCP-compatible AI chats through the Clawnify connector.
