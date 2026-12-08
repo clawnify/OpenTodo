@@ -4,11 +4,7 @@ export function LabelPill({ label }: { label: LabelRef }) {
   return (
     <span
       class="label-pill"
-      style={{
-        background: label.color + "18",
-        color: label.color,
-        borderColor: label.color + "40",
-      }}
+      style={{ "--label": label.color }}
     >
       {label.name}
     </span>

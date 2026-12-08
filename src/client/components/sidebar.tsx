@@ -1,11 +1,10 @@
 import { AppNav, reportLocation } from "@clawnify/app/client";
-import { CircleCheck, ListTodo, FolderKanban } from "lucide-preact";
 import { useApp } from "../context";
 import type { View } from "../types";
 
-const NAV_ITEMS: { view: View; label: string; icon: typeof ListTodo }[] = [
-  { view: "issues", label: "My Issues", icon: ListTodo },
-  { view: "projects", label: "Projects", icon: FolderKanban },
+const NAV_ITEMS: { view: View; label: string; icon: string }[] = [
+  { view: "issues", label: "My Issues", icon: "list-checks" },
+  { view: "projects", label: "Projects", icon: "folder" },
 ];
 
 export function Sidebar() {
@@ -26,36 +25,12 @@ export function Sidebar() {
   };
 
   // One <AppNav>: inside Clawnify the dashboard draws this navigation, and
-  // anywhere else the sidebar below is drawn from it.
+  // anywhere else the SDK draws it as the app's own sidebar (styles.css brings
+  // that rail to the shell spec). The issue list is the home screen, opened by
+  // the app's name.
   return <AppNav title="Todo" icon="list-checks" active={view}
     groups={[{ items: NAV_ITEMS.map(item => ({ id: item.view, label: item.label,
-      href: `/?view=${item.view}`, icon: item.view === "issues" ? "list-checks" : "folder",
+      href: `/?view=${item.view}`, icon: item.icon,
       count: counts[item.view], home: item.view === "issues" })) }]}
-    onNavigate={item => handleNav(item.id as View)}
-    standalone={({ card }) => (
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <div class="sidebar-brand-icon">
-          <CircleCheck size={16} />
-        </div>
-        Issues
-      </div>
-      <nav class="sidebar-nav">
-        <div class="sidebar-section-title">Workspace</div>
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item.view}
-            class={`sidebar-item ${view === item.view && !selectedIssue ? "active" : ""}`}
-            onClick={() => handleNav(item.view)}
-            aria-label={`View ${item.label}`}
-          >
-            <item.icon size={16} />
-            {item.label}
-            <span class="sidebar-badge">{counts[item.view]}</span>
-          </button>
-        ))}
-      </nav>
-      {card && <div style={{ padding: "0 8px 8px" }}>{card}</div>}
-    </aside>
-    )} />;
+    onNavigate={item => handleNav(item.id as View)} />;
 }

@@ -61,26 +61,30 @@ export function IssueDetail() {
 
   return (
     <div class="issue-detail">
-      <div class="issue-detail-main">
-        <div class="issue-detail-header">
+      <div class="toolbar">
+        <div class="toolbar-left">
           <button class="btn btn-sm" onClick={() => selectIssue(null)} aria-label="Back to issues">
             <ArrowLeft size={14} /> Back
           </button>
-          <span class="issue-detail-identifier">{issue.identifier}</span>
-          <div style={{ marginLeft: "auto", display: "flex", gap: "6px" }}>
-            {confirmDelete ? (
-              <span class="confirm-bar">
-                Delete this issue?
-                <button class="btn btn-sm btn-danger" onClick={handleDelete} aria-label="Confirm delete">Yes</button>
-                <button class="btn btn-sm" onClick={() => setConfirmDelete(false)} aria-label="Cancel delete">No</button>
-              </span>
-            ) : (
-              <button class="btn btn-sm btn-danger" onClick={() => setConfirmDelete(true)} aria-label="Delete issue">
-                <Trash2 size={14} />
-              </button>
-            )}
-          </div>
+          <h1>{issue.identifier}</h1>
         </div>
+        <div class="toolbar-actions">
+          {confirmDelete ? (
+            <span class="confirm-bar">
+              Delete this issue?
+              <button class="btn btn-sm btn-danger" onClick={handleDelete} aria-label="Confirm delete">Yes</button>
+              <button class="btn btn-sm" onClick={() => setConfirmDelete(false)} aria-label="Cancel delete">No</button>
+            </span>
+          ) : (
+            <button class="btn btn-sm btn-danger" onClick={() => setConfirmDelete(true)} aria-label="Delete issue">
+              <Trash2 size={14} />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div class="issue-detail-body">
+      <div class="issue-detail-main">
 
         {/* Title */}
         {editing === "title" ? (
@@ -242,6 +246,7 @@ export function IssueDetail() {
           <label>Created</label>
           <span class="detail-value">{formatDate(issue.created_at)}</span>
         </div>
+      </div>
       </div>
     </div>
   );
